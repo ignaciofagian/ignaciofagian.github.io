@@ -1,9 +1,10 @@
 // Painted sea floor with moving swell. The canvas scrolls with the page and is moved in steps, so it never lags.
 (()=>{
+const root=document.currentScript.src.replace(/[^/]*$/,'');
 const voy=document.querySelector('.voyage');if(!voy)return;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const css=document.createElement('style');css.textContent=`
-.voyage{background:linear-gradient(#0b5a8f,#0b5a8f00 130px) no-repeat,linear-gradient(#0b5a8f00,#0b5a8f) bottom/100% 220px no-repeat,url(img/seabed.webp) center top/max(100%,1100px) auto repeat-y #0b5a8f}
+.voyage{background:linear-gradient(#0b5a8f,#0b5a8f00 130px) no-repeat,linear-gradient(#0b5a8f00,#0b5a8f) bottom/100% 220px no-repeat,url(${root}img/seabed-s.webp) center top/max(100%,1100px) auto repeat-y #0b5a8f}
 .voyage .txt{text-shadow:0 0 14px #052f50a6,0 1px 2px #052f5080}
 .isle{background:none}.isle::before{display:none}
 canvas.sea{position:absolute;inset:0 auto auto 0;width:100%;opacity:1;z-index:-1;pointer-events:none}`;
@@ -44,7 +45,7 @@ gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProg
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
 gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const U=n=>gl.getUniformLocation(P,n),u={size:U('size'),voy:U('voy'),px:U('px'),top:U('top'),t:U('t'),txt:U('txt')};
-const small=matchMedia('(max-width:860px),(pointer:coarse)').matches;let budget=small?3e5:1.1e6,gap=small?48:31,n=0,sum=0,prev=0,frozen=still;
+const small=matchMedia('(max-width:860px),(pointer:coarse)').matches;let budget=small?3e5:1.8e6,gap=small?48:31,n=0,sum=0,prev=0,frozen=still;
 let W=0,H=0,ch=0,px=1,top=-1,ready=false,seen=false,raf=0,last=0;
 const fit=()=>{W=voy.clientWidth;H=voy.clientHeight;ch=Math.min(H,Math.ceil(innerHeight*1.5));px=Math.min(1,Math.sqrt(budget/(W*ch)));
  cv.width=Math.round(W*px);cv.height=Math.round(ch*px);cv.style.height=ch+'px';
@@ -63,7 +64,7 @@ const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTextur
  for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,256,256,0,gl.RGB,gl.UNSIGNED_BYTE,waves());gl.generateMipmap(gl.TEXTURE_2D);
- gl.uniform1i(U('bed'),0);gl.uniform1i(U('wav'),1);ready=true;voy.prepend(cv);fit()};const go=()=>setTimeout(()=>{im.src='img/seabed.webp'},small?900:200);document.readyState=='complete'?go():addEventListener('load',go);
+ gl.uniform1i(U('bed'),0);gl.uniform1i(U('wav'),1);ready=true;voy.prepend(cv);fit()};const go=()=>setTimeout(()=>{im.src=root+(small?'img/seabed-s.webp':'img/seabed.webp')},small?900:200);document.readyState=='complete'?go():addEventListener('load',go);
 new ResizeObserver(fit).observe(voy);
 new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;if(seen)kick()},{rootMargin:'200px'}).observe(voy);
 addEventListener('scroll',()=>{if(ready&&place()){draw(frozen?20:20+performance.now()/1000%2000);last=performance.now()}kick()},{passive:true});

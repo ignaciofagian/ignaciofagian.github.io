@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<script>(()=>{let s;try{s=localStorage.getItem('site-lang')}catch{}const l=s?s:(navigator.languages?navigator.languages:[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>/es|en/.test(x));if(l=='es'&&!document.referrer.startsWith(location.origin+'/es/'))location.replace('../../es/work/gisbuilder/'+location.hash)})()</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GisBuilder: how it’s built · Ignacio Fagian</title>
+<meta name="description" content="The problem, the decisions and the current state of GisBuilder, an open-source alternative to ArcGIS Web AppBuilder.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='846 146 322 322'><path fill='%230b5a8f' stroke='%234fd0e8' stroke-width='16' d='M1145 315L1135 321L1131 327L1128 333L1129 339L1130 345L1135 352L1137 360L1133 365L1130 371L1124 375L1120 380L1117 385L1112 388L1105 391L1101 395L1095 398L1088 399L1083 401L1077 402L1073 406L1068 407L1062 409L1058 411L1053 412L1046 409L1040 407L1035 408L1029 404L1025 403L1021 403L1016 403L1012 402L1008 402L1005 403L1001 403L997 405L993 406L989 409L985 409L981 408L976 408L973 405L969 403L966 401L962 400L958 400L954 398L950 398L945 396L942 394L939 392L935 389L931 387L926 386L920 386L912 387L903 387L893 388L889 384L885 380L881 376L874 373L870 368L865 364L863 358L863 351L865 345L868 338L869 332L871 326L885 320L885 315L882 310L881 305L881 300L881 295L884 290L883 285L884 280L881 273L888 270L892 266L892 261L892 255L896 251L898 246L900 241L900 234L904 230L902 220L905 215L910 212L914 208L919 204L928 207L934 205L939 204L943 199L948 198L954 198L961 200L967 203L973 208L979 212L984 216L988 218L993 222L997 225L1001 230L1004 235L1007 237L1011 235L1015 233L1021 228L1024 230L1028 231L1031 233L1034 236L1036 240L1039 243L1042 245L1045 247L1049 247L1054 247L1056 251L1060 252L1065 253L1070 254L1075 256L1078 259L1081 262L1084 265L1087 268L1092 271L1098 274L1107 275L1113 279L1120 283L1122 288L1125 293L1130 298L1141 303L1150 309Z'/></svg>">
+<link rel="canonical" href="https://ignaciofagian.github.io/work/gisbuilder/">
+<link rel="alternate" hreflang="en" href="https://ignaciofagian.github.io/work/gisbuilder/">
+<link rel="alternate" hreflang="es" href="https://ignaciofagian.github.io/es/work/gisbuilder/">
+<link rel="alternate" hreflang="x-default" href="https://ignaciofagian.github.io/work/gisbuilder/">
+<meta property="og:title" content="GisBuilder: how it’s built">
+<meta property="og:image" content="https://ignaciofagian.github.io/img/gb-builder.webp">
+<style>
+@font-face{font-family:Overpass;src:url(../../fonts/overpass.woff2);font-weight:100 900;font-display:swap}
+:root{color-scheme:light;--ink:#06263b;--deep:#073a60;--sea:#0b5a8f;--paper:#f7f5ee;--line:#06263b33;--gut:max(5vw,20px,50vw - 630px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:#fff;color:var(--ink);font:450 19px/1.55 Overpass,"Trebuchet MS",sans-serif}
+h1,h2,h3,p,ul,dl,dd,figure{margin:0}img{display:block;width:100%;height:auto}
+p,li{text-wrap:pretty}h1,h2,h3{line-height:1.1;text-wrap:balance;letter-spacing:-.02em}
+a{color:inherit;text-underline-offset:.26em;text-decoration-thickness:1.5px}a:hover{text-decoration-thickness:2.5px}
+:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+header{position:sticky;top:0;z-index:9;background:#fff;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--gut);height:58px;font-size:18px;line-height:1.55}
+header a{text-decoration:none;padding:10px 0}header b{font-size:20px}nav{display:flex;gap:clamp(14px,2.4vw,34px)}nav a:hover{text-decoration:underline;text-decoration-thickness:2px}.lg{color:#3d6078}
+.top{color:#fff;background:linear-gradient(#0b5a8fcc,#073a60d9),url(../../img/seabed-s.webp) center/cover var(--sea);padding:clamp(48px,6vw,92px) var(--gut) clamp(120px,17vw,260px)}
+h1{font-size:clamp(42px,4.6vw,64px)}
+.top p{font-size:clamp(20px,1.7vw,23px);line-height:1.4;font-weight:550;max-width:29em;margin-top:16px}
+.go{display:flex;flex-wrap:wrap;gap:4px 30px;margin-top:22px;font-weight:700}.go a{padding:8px 0}
+.sheet{position:relative;padding:14px 14px 0;background:var(--paper);box-shadow:0 30px 44px -24px #021624b3,0 1px 4px #02162466}
+.sheet::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);pointer-events:none;--t:var(--ink) 1px,#0000 0;background:linear-gradient(90deg,var(--t)) 0 0/calc((100% - 1px)/36) 5px repeat-x,linear-gradient(90deg,var(--t)) 0 100%/calc((100% - 1px)/36) 5px repeat-x,linear-gradient(var(--t)) 0 0/5px calc((100% - 1px)/22) repeat-y,linear-gradient(var(--t)) 100% 0/5px calc((100% - 1px)/22) repeat-y}
+.sheet img{position:relative;outline:1px solid var(--ink)}
+.sheet figcaption{padding:10px 2px 16px;font-size:15px;line-height:1.35;font-weight:600}
+main{padding:0 var(--gut) clamp(64px,8vw,120px)}
+.first{margin-top:clamp(-210px,-14vw,-90px)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px clamp(20px,3vw,44px);margin-top:40px;padding-bottom:26px;border-bottom:1px solid var(--line);font-size:17px;line-height:1.45}
+.facts dt{font-weight:700}
+section{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:20px clamp(24px,5vw,80px);margin-top:clamp(52px,6vw,88px);position:relative;padding-top:30px}
+section::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-top:1px solid;background:linear-gradient(90deg,currentColor 1px,#0000 0) 0 0/48px 100%,linear-gradient(90deg,currentColor 1px,#0000 0) 0 0/12px 3px repeat-x;opacity:.55}
+h2{font-size:clamp(28px,2.8vw,36px)}h3{font-size:23px;letter-spacing:-.01em}
+.body{max-width:40em}.body p+p{margin-top:16px}
+.ds{list-style:none;padding:0;max-width:42em}.ds li+li{margin-top:28px;padding-top:26px;border-top:1px solid var(--line)}.ds p{margin-top:8px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px clamp(24px,4vw,56px)}.two ul{margin:10px 0 0;padding-left:1.1em}.two li{padding:4px 0}.two li::marker{color:#3d7fa6}
+.wide{margin-top:clamp(40px,5vw,68px)}
+footer{background:var(--deep);color:#fff;padding:clamp(48px,6vw,84px) var(--gut)}footer p{margin-top:12px}
+@media(max-width:860px){header b{font-size:18px}.x{display:none}.lg{font-size:0}.lg::before{content:attr(data-l);font-size:18px;text-transform:uppercase}.facts{grid-template-columns:1fr 1fr}section{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header><a href="../../"><b>Ignacio Fagian</b></a><nav><a href="../../#work">Work</a><a class="x" href="../../#experience">Experience</a><a href="../../#contact">Contact</a><a class="lg" href="../../es/work/gisbuilder/" hreflang="es" lang="es" data-l="es" aria-label="Español">Español</a></nav></header>
+<div class="top">
+<h1>GisBuilder</h1>
+<p>Build a web map application without writing code, and bring your ArcGIS Web AppBuilder apps with you.</p>
+<div class="go"><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/builder/">Try the builder</a><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/demos/restless-earth/">Open the demo</a><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/migrate/">Convert an app</a><a href="https://github.com/ignaciofagian/gisbuilder">Source</a></div>
+</div>
+<main>
+<figure class="sheet first"><img src="../../img/gb-builder.webp" srcset="../../img/gb-builder-s.webp 900w,../../img/gb-builder.webp 1800w" sizes="(max-width:1360px) 90vw,1230px" width="1800" height="1125" alt="The builder: layout and color settings next to a live preview of the map"><figcaption>The builder: every change shows at once in the real viewer</figcaption></figure>
+<dl class="facts">
+<div><dt>My part</dt><dd>All of it: design, code and docs</dd></div>
+<div><dt>Built with</dt><dd>TypeScript, React, MapLibre GL JS, Zod</dd></div>
+<div><dt>Status</dt><dd>Beta, public since December 2026</dd></div>
+<div><dt>License</dt><dd>AGPL-3.0</dd></div>
+</dl>
+
+<section><h2>The problem</h2><div class="body">
+<p>Web AppBuilder let people publish a map application by filling in forms. It’s being retired, and the apps made with it have to go somewhere.</p>
+<p>Rebuilding each one by hand is slow. GisBuilder reads the old app, converts what it can and leaves the rest written down, so you know what’s left to do.</p>
+</div></section>
+
+<section><h2>The decisions</h2><ol class="ds">
+<li><h3>One file is the whole app</h3><p>Map, layers, widgets, colors: everything lives in one app.json, checked against a schema. The same file runs on a Docker server, as a static site or inside any page with a script tag. The price is that the format becomes a promise, so it has versions, and older files are upgraded step by step when they’re opened.</p></li>
+<li><h3>The converter admits what it can’t do</h3><p>Each migration ends in a report. Every item is marked as migrated, migrated with differences or not migrated. A conversion that looks fine and quietly drops a layer is worse than one that tells you.</p></li>
+<li><h3>It converts in the browser</h3><p>Your app isn’t uploaded anywhere. The limit is that some servers don’t accept requests from a browser; for those, and for secured apps, there’s a command-line version.</p></li>
+<li><h3>Few dependencies, but not for sign-in</h3><p>Small helpers are my own code. ArcGIS sign-in isn’t: it uses Esri’s official client, because security code is easy to get subtly wrong. It’s only downloaded when someone signs in.</p></li>
+</ol></section>
+
+<figure class="sheet wide"><img loading="lazy" src="../../img/gb-layouts.webp" srcset="../../img/gb-layouts-s.webp 900w,../../img/gb-layouts.webp 1800w" sizes="(max-width:1360px) 90vw,1230px" width="1800" height="1131" alt="The same app in four layouts: side panel, floating windows, header icons and side tabs"><figcaption>The same app.json in four of the six layouts</figcaption></figure>
+
+<section><h2>Where it stands</h2><div class="two">
+<div><h3>Works today</h3><ul>
+<li>ArcGIS layers with their own symbols and legends</li>
+<li>WMS, GeoJSON, vector and raster tiles</li>
+<li>Search, attribute table, charts, editing and printing</li>
+<li>Visual builder with a live preview</li>
+<li>Interface in English and Spanish</li></ul></div>
+<div><h3>Still missing</h3><ul>
+<li>Some Web AppBuilder widgets and ArcGIS features are only partly supported</li>
+<li>The file format can still change before 1.0</li>
+<li>More real apps to test the converter with</li></ul></div>
+</div></section>
+</main>
+<footer><h2>Have an app to move?</h2><p>Convert it online and see the report, or write to me.</p><div class="go"><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/migrate/">Convert an app</a><a href="../../#contact">Contact</a></div></footer>
+<script>document.querySelector('.lg').onclick=e=>{try{localStorage.setItem('site-lang',e.currentTarget.dataset.l)}catch{}}</script>
+</body>
+</html>
