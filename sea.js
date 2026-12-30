@@ -1,5 +1,6 @@
 // Painted sea floor with moving swell. The canvas scrolls with the page and is moved in steps, so it never lags.
-(()=>{
+(async()=>{
+const small=matchMedia('(max-width:860px),(pointer:coarse)').matches;
 const root=document.currentScript.src.replace(/[^/]*$/,'');
 const voy=document.querySelector('.voyage');if(!voy)return;
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
@@ -10,6 +11,8 @@ const css=document.createElement('style');css.textContent=`
 canvas.sea{position:absolute;inset:0 auto auto 0;width:100%;opacity:1;z-index:-1;pointer-events:none}`;
 document.head.append(css);
 const cv=document.createElement('canvas');cv.className='sea';cv.setAttribute('aria-hidden','true');
+// The painted floor is already there; the graphics card starts once the page has loaded
+if(document.readyState!='complete')await new Promise(y=>addEventListener('load',y));await new Promise(y=>setTimeout(y,small?700:60));
 const gl=cv.getContext('webgl',{antialias:false,alpha:false,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});if(!gl)return;
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;uniform sampler2D bed,wav;uniform vec2 size,voy;uniform float px,top,t;uniform vec4 txt[4];
@@ -40,12 +43,14 @@ const waves=()=>{const N=256,T=320,h=new Float32Array(N*N),o=new Uint8Array(N*N*
  for(let y=0;y<N;y++)for(let x=0;x<N;x++){const i=y*N+x,a=h[i],k=N/T;o[i*3]=c((h[y*N+(x+1)%N]-a)*k/S*.5+.5);o[i*3+1]=c((h[(y+1)%N*N+x]-a)*k/S*.5+.5);o[i*3+2]=c(n[i])}
  return o};
 const P=gl.createProgram();
-for(const[ty,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);if(!gl.getShaderParameter(o,gl.COMPILE_STATUS)){console.warn(gl.getShaderInfoLog(o));return}gl.attachShader(P,o)}
-gl.linkProgram(P);if(!gl.getProgramParameter(P,gl.LINK_STATUS))return;gl.useProgram(P);
+for(const[ty,src]of[[gl.VERTEX_SHADER,VS],[gl.FRAGMENT_SHADER,FS]]){const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);gl.attachShader(P,o)}
+gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);
+const par=gl.getExtension('KHR_parallel_shader_compile');while(par&&!gl.isContextLost()&&!gl.getProgramParameter(P,par.COMPLETION_STATUS_KHR))await new Promise(y=>setTimeout(y,30));
+if(!gl.getProgramParameter(P,gl.LINK_STATUS)){console.warn(gl.getProgramInfoLog(P));return}gl.useProgram(P);
 gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
-gl.enableVertexAttribArray(0);gl.bindAttribLocation(P,0,'a');gl.linkProgram(P);gl.useProgram(P);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
+gl.enableVertexAttribArray(0);gl.vertexAttribPointer(0,2,gl.FLOAT,false,0,0);
 const U=n=>gl.getUniformLocation(P,n),u={size:U('size'),voy:U('voy'),px:U('px'),top:U('top'),t:U('t'),txt:U('txt')};
-const small=matchMedia('(max-width:860px),(pointer:coarse)').matches;let budget=small?3e5:1.8e6,gap=small?48:31,n=0,sum=0,prev=0,frozen=still;
+let budget=small?3e5:1.8e6,gap=small?48:31,n=0,sum=0,prev=0,frozen=still;
 let W=0,H=0,ch=0,px=1,top=-1,ready=false,seen=false,raf=0,last=0;
 const fit=()=>{W=voy.clientWidth;H=voy.clientHeight;ch=Math.min(H,Math.ceil(innerHeight*1.5));px=Math.min(1,Math.sqrt(budget/(W*ch)));
  cv.width=Math.round(W*px);cv.height=Math.round(ch*px);cv.style.height=ch+'px';
@@ -60,11 +65,11 @@ const loop=ms=>{raf=0;if(!ready||!seen){prev=0;return}const moved=place();
  if(moved||ms-last>gap){last=ms;draw(20+ms/1000%2000)}raf=requestAnimationFrame(loop)};
 const kick=()=>{if(!raf)raf=requestAnimationFrame(loop)};
 cv.addEventListener('webglcontextlost',()=>{seen=false;cv.remove()});
-const im=new Image();im.onload=()=>{gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+const im=new Image();im.onload=async()=>{await im.decode().catch(()=>{});gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
  for(const[k,v]of[[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]])gl.texParameteri(gl.TEXTURE_2D,k,v);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,im);
  gl.activeTexture(gl.TEXTURE1);gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,256,256,0,gl.RGB,gl.UNSIGNED_BYTE,waves());gl.generateMipmap(gl.TEXTURE_2D);
- gl.uniform1i(U('bed'),0);gl.uniform1i(U('wav'),1);ready=true;voy.prepend(cv);fit()};const go=()=>setTimeout(()=>{im.src=root+(small?'img/seabed-s.webp':'img/seabed.webp')},small?900:200);document.readyState=='complete'?go():addEventListener('load',go);
+ gl.uniform1i(U('bed'),0);gl.uniform1i(U('wav'),1);ready=true;voy.prepend(cv);fit()};im.src=root+(small?'img/seabed-s.webp':'img/seabed.webp');
 new ResizeObserver(fit).observe(voy);
 new IntersectionObserver(x=>{seen=x[x.length-1].isIntersecting;if(seen)kick()},{rootMargin:'200px'}).observe(voy);
 addEventListener('scroll',()=>{if(ready&&place()){draw(frozen?20:20+performance.now()/1000%2000);last=performance.now()}kick()},{passive:true});
