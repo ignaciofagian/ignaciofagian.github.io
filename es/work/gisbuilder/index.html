@@ -31,6 +31,9 @@ h1{font-size:clamp(42px,4.6vw,64px)}
 .sheet{position:relative;padding:14px 14px 0;background:var(--paper);box-shadow:0 30px 44px -24px #021624b3,0 1px 4px #02162466}
 .sheet::before{content:"";position:absolute;inset:4px;border:1px solid var(--ink);pointer-events:none;--t:var(--ink) 1px,#0000 0;background:linear-gradient(90deg,var(--t)) 0 0/calc((100% - 1px)/36) 5px repeat-x,linear-gradient(90deg,var(--t)) 0 100%/calc((100% - 1px)/36) 5px repeat-x,linear-gradient(var(--t)) 0 0/5px calc((100% - 1px)/22) repeat-y,linear-gradient(var(--t)) 100% 0/5px calc((100% - 1px)/22) repeat-y}
 .sheet img{position:relative;outline:1px solid var(--ink)}
+.sheet video{position:relative;display:block;width:100%;height:auto;outline:1px solid var(--ink);background:#dfe8ec}
+.pp{float:right;width:38px;height:38px;margin:-7px -4px -9px 10px;padding:0;border:0;background:none;color:inherit;cursor:pointer}.pp svg{display:block;margin:auto;width:17px;height:17px;fill:currentColor}.pp .p1,.pp.on .p0{display:none}.pp.on .p1{display:block}.pp:hover{background:#06263b14}
+@media(prefers-reduced-motion:no-preference){@view-transition{navigation:auto}}
 .sheet figcaption{padding:10px 2px 16px;font-size:15px;line-height:1.35;font-weight:600}
 main{padding:0 var(--gut) clamp(64px,8vw,120px)}
 .first{margin-top:clamp(-210px,-14vw,-90px)}
@@ -57,7 +60,7 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,6vw,84px) var(--gut)
 <div class="go"><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/builder/">Probar el constructor</a><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/demos/restless-earth/?locale=es">Abrir la demo</a><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/es/migrate/">Convertir una aplicación</a><a href="https://github.com/ignaciofagian/gisbuilder">Código</a></div>
 </div>
 <main>
-<figure class="sheet first"><img src="../../../img/gb-builder.webp" srcset="../../../img/gb-builder-s.webp 900w,../../../img/gb-builder.webp 1800w" sizes="(max-width:1360px) 90vw,1230px" width="1800" height="1125" alt="El constructor: opciones de diseño y color junto a una vista previa del mapa"><figcaption>El constructor: cada cambio se ve al instante en el visor real</figcaption></figure>
+<figure class="sheet first"><video poster="../../../img/v-builder.webp" width="1200" height="750" muted loop playsinline preload="none" aria-label="El constructor: opciones de diseño y color junto a una vista previa del mapa"></video><figcaption>El constructor: cada cambio se ve al instante en el visor real</figcaption></figure>
 <dl class="facts">
 <div><dt>Mi parte</dt><dd>Todo: diseño, código y documentación</dd></div>
 <div><dt>Hecho con</dt><dd>TypeScript, React, MapLibre GL JS, Zod</dd></div>
@@ -93,6 +96,11 @@ footer{background:var(--deep);color:#fff;padding:clamp(48px,6vw,84px) var(--gut)
 </div></section>
 </main>
 <footer><h2>¿Una aplicación por migrar?</h2><p>Es posible convertirla en línea y ver el informe, o escribir para consultar.</p><div class="go"><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/es/migrate/">Convertir una aplicación</a><a href="../../#contact">Contacto</a></div></footer>
-<script>document.querySelector('.lg').onclick=e=>{try{localStorage.setItem('site-lang',e.currentTarget.dataset.l)}catch{}}</script>
+<script>{const v=document.querySelector('.sheet video'),c=v.nextElementSibling,b=document.createElement('button');let halt=matchMedia('(prefers-reduced-motion:reduce)').matches;
+b.className='pp';b.innerHTML='<svg class="p0" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1l11 7-11 7z"/></svg><svg class="p1" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1h4v14H3zM9 1h4v14H9z"/></svg>';c.prepend(b);
+const run=()=>{if(!v.src)v.src=v.poster.replace('img/v-','video/').replace('.webp',innerWidth<=860?'-s.mp4':'.mp4');v.play().catch(()=>{})};
+const say=()=>{b.classList.toggle('on',!v.paused);b.setAttribute('aria-label',v.paused?'Reproducir':'Pausar')};say();v.onplay=v.onpause=say;
+b.onclick=()=>{halt=!v.paused;halt?v.pause():run()};new IntersectionObserver(x=>x[0].isIntersecting&&!halt?run():v.pause(),{threshold:.3}).observe(v)}
+document.querySelector('.lg').onclick=e=>{try{localStorage.setItem('site-lang',e.currentTarget.dataset.l)}catch{}}</script>
 </body>
 </html>
