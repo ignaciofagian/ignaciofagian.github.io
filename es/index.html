@@ -563,7 +563,7 @@ if(!still)start().catch(e=>{gl=null;console.warn('Static map:',e.message)}).then
 }</script>
 </body>
 </html>
-<script src="../sea.js"></script><script src="../life.js"></script><script>
+<script src="../sea.js"></script><script src="../life.js"></script><script src="../visits.js" async></script><script>
 // Recordings play while on screen, and open larger with controls
 const big=document.createElement('dialog');big.innerHTML='<form method="dialog"><button>Cerrar</button></form><video controls loop muted playsinline></video>';document.body.append(big);
 const bv=big.querySelector('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData),lite=matchMedia('(max-width:860px)').matches;

@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(()=>{let s;try{s=localStorage.getItem('site-lang')}catch{}const l=s?s:(navigator.languages?navigator.languages:[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>/es|en/.test(x));if(l=='es'&&!document.referrer.startsWith(location.origin+'/es/'))location.replace('../../es/work/gisbuilder/'+location.hash)})()</script>
+<script>(()=>{let s;try{s=localStorage.getItem('site-lang')}catch{}const l=s?s:(navigator.languages?navigator.languages:[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>/es|en/.test(x));if(l=='es'&&!document.referrer.startsWith(location.origin+'/es/')){try{sessionStorage.setItem('from',document.referrer)}catch{}location.replace('../../es/work/gisbuilder/'+location.hash)}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>GisBuilder: how it’s built · Ignacio Fagian</title>
 <meta name="description" content="The problem, the decisions and the current state of GisBuilder, an open-source alternative to ArcGIS Web AppBuilder.">
@@ -103,5 +103,6 @@ const run=()=>{if(!v.src)v.src=v.poster.replace('img/v-','video/').replace('.web
 const say=()=>{b.classList.toggle('on',!v.paused);b.setAttribute('aria-label',v.paused?'Play':'Pause')};say();v.onplay=v.onpause=say;
 b.onclick=()=>{halt=!v.paused;halt?v.pause():run()};new IntersectionObserver(x=>x[0].isIntersecting&&!halt?run():v.pause(),{threshold:.3}).observe(v)}
 document.querySelector('.lg').onclick=e=>{try{localStorage.setItem('site-lang',e.currentTarget.dataset.l)}catch{}}</script>
+<script src="../../visits.js" async></script>
 </body>
 </html>

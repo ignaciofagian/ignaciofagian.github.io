@@ -102,5 +102,6 @@ const run=()=>{if(!v.src)v.src=v.poster.replace('img/v-','video/').replace('.web
 const say=()=>{b.classList.toggle('on',!v.paused);b.setAttribute('aria-label',v.paused?'Reproducir':'Pausar')};say();v.onplay=v.onpause=say;
 b.onclick=()=>{halt=!v.paused;halt?v.pause():run()};new IntersectionObserver(x=>x[0].isIntersecting&&!halt?run():v.pause(),{threshold:.3}).observe(v)}
 document.querySelector('.lg').onclick=e=>{try{localStorage.setItem('site-lang',e.currentTarget.dataset.l)}catch{}}</script>
+<script src="../../../visits.js" async></script>
 </body>
 </html>

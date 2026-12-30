@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>(()=>{let s;try{s=localStorage.getItem('site-lang')}catch{}const l=s||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>x=='es'||x=='en');if(l=='es'&&!document.referrer.startsWith(location.origin+'/es/'))location.replace('es/'+location.hash)})()</script>
+<script>(()=>{let s;try{s=localStorage.getItem('site-lang')}catch{}const l=s||(navigator.languages||[navigator.language]).map(x=>x.slice(0,2).toLowerCase()).find(x=>x=='es'||x=='en');if(l=='es'&&!document.referrer.startsWith(location.origin+'/es/')){try{sessionStorage.setItem('from',document.referrer)}catch{}location.replace('es/'+location.hash)}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ignacio Fagian, GIS consulting and development</title>
 <meta name="description" content="GIS consulting and software development from Uruguay: geospatial platforms, migrations, spatial data and integrations.">
@@ -564,7 +564,7 @@ if(!still)start().catch(e=>{gl=null;console.warn('Static map:',e.message)}).then
 }</script>
 </body>
 </html>
-<script src="sea.js"></script><script src="life.js"></script><script>
+<script src="sea.js"></script><script src="life.js"></script><script src="visits.js" async></script><script>
 // Recordings play while on screen, and open larger with controls
 const big=document.createElement('dialog');big.innerHTML='<form method="dialog"><button>Close</button></form><video controls loop muted playsinline></video>';document.body.append(big);
 const bv=big.querySelector('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches||(navigator.connection&&navigator.connection.saveData),lite=matchMedia('(max-width:860px)').matches;
