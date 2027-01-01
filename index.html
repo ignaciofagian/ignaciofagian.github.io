@@ -253,13 +253,22 @@ background:linear-gradient(90deg,var(--t)) 0 0/calc((100% - 1px)/24) 5px repeat-
 @keyframes ly{from{opacity:0;transform:translateY(calc(var(--o) - 22cqw)) scaleY(.54) rotate(-30deg)}}
 .scene4:has(#k0:not(:checked)) .ly0,.scene4:has(#k1:not(:checked)) .ly1,.scene4:has(#k2:not(:checked)) .ly2,.scene4:has(#k3:not(:checked)) .ly3{opacity:0;transform:translateY(calc(var(--o) - 12cqw)) scaleY(.54) rotate(-30deg)}
 
+/* Web AppBuilder to Experience Builder: an island moves to a new place */
+.m{--h:880;--bg:radial-gradient(55% 50% at 78% 72%,#0d6ba4,#0d6ba400 70%),linear-gradient(#0b6097,#0a568c 50%,#0b6097)}
+.m .sheet{margin:30px 0 0 22px;max-width:540px}
+.m .land{width:auto;max-width:620px;aspect-ratio:700/400;margin:34px auto 0}
+.m .land img{height:auto;inset:auto}
+.m .land .old{width:40%;left:0;bottom:0;filter:grayscale(1) brightness(1.25);opacity:.5}.m .land .neu{width:62%;right:0;top:0}
+.mo{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-dasharray:2 11;animation:mo 1.6s linear infinite}
+@keyframes mo{to{stroke-dashoffset:-26}}
+
 /* Merged: each contribution is a tributary joining someone else's river */
 .merged{position:relative;padding-bottom:clamp(64px,7vw,110px)}
 .river{position:absolute;left:0;overflow:visible;z-index:3;pointer-events:none;fill:none;stroke:var(--sea);stroke-linecap:round;stroke-linejoin:round}
 .js .merged h2,.js .merged .pr{margin-left:clamp(58px,11vw,170px)}
 .river{top:-170px;clip-path:inset(0 0 0 0);transition:clip-path 2.2s cubic-bezier(.45,0,.3,1)}
 .js .merged:not(.in) .river{clip-path:inset(0 0 100% 0)}
-.river .sp{fill:#fff;stroke-width:2}
+.river .sp{fill:#fff;stroke-width:2}.river .bed{fill:var(--sea);stroke:none}
 .river .fl{stroke:#9fd3e3;stroke-width:1.5;stroke-dasharray:9 30;animation:fl 2.4s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-39}}
 
@@ -273,6 +282,7 @@ background:linear-gradient(90deg,var(--t)) 0 0/calc((100% - 1px)/24) 5px repeat-
 .a>.land{--cx:760;margin-top:-15vw}.b>.land{--cx:690;margin-top:-13vw}.c>.land{--s:.92;--cx:800;margin-top:-6vw}
 .d{grid-template-rows:auto auto 1fr}.d>.txt{grid-area:1/1/2/2}.d>.s1{grid-area:1/2/3/3}.d>.s2{grid-area:3/2;margin-top:22px}.d>.scene4{grid-area:2/1/4/2;width:100%;margin:30px 0 0;padding:0 0 0 22px}
 .d .tree{position:relative;width:228px;margin-bottom:26px}
+.m{grid-template-rows:auto 1fr}.m>.sheet{grid-area:1/2/3/3}.m>.land{grid-area:2/1;margin:34px 0 0 22px}
 }
 /* Wide screens: every project is one stage, placed in the island image's own 1400px units */
 @media(min-width:1200px){
@@ -281,17 +291,19 @@ background:linear-gradient(90deg,var(--t)) 0 0/calc((100% - 1px)/24) 5px repeat-
 .isle>.txt,.isle>.sheet,.isle>.land,.isle>.scene4,.isle>.wp{position:absolute;margin:0;left:calc(var(--o) + var(--x)*var(--u));top:calc(var(--y)*var(--u))}
 .isle>.txt,.isle>.sheet,.isle>.scene4{width:calc(var(--pw)*var(--u));max-width:none}
 .isle>.land{--x:0;--y:0;width:var(--w)}
+.m>.land{--x:650;--y:440;width:calc(680*var(--u));max-width:none}.m>.sheet{max-width:none}
 .txt{padding:0;font-size:clamp(15px,var(--u)*18,18px)}
 .txt h2{font-size:clamp(30px,var(--u)*42,42px)}
 .txt p{font-size:1em}.txt .with{font-size:max(.9em,14px)}
 }
 @keyframes pv0{0%,4.0%{transform:scale(0)}6.5%{transform:scale(1.25)}9.0%,95%{transform:scale(1);opacity:1}100%{opacity:0}}@keyframes pv1{0%,9.0%{transform:scale(0)}11.5%{transform:scale(1.25)}14.0%,95%{transform:scale(1);opacity:1}100%{opacity:0}}@keyframes pv2{0%,12.5%{transform:scale(0)}15.0%{transform:scale(1.25)}17.5%,95%{transform:scale(1);opacity:1}100%{opacity:0}}@keyframes pv3{0%,16.2%{transform:scale(0)}18.7%{transform:scale(1.25)}21.2%,95%{transform:scale(1);opacity:1}100%{opacity:0}}@keyframes pv4{0%,20.2%{transform:scale(0)}22.7%{transform:scale(1.25)}25.2%,95%{transform:scale(1);opacity:1}100%{opacity:0}}
 @media(max-width:860px){
-header b{font-size:18px}nav a.x{display:none}
+header b{font-size:18px;white-space:nowrap}nav a.x{display:none}
 .hero{height:auto;background:var(--deep)}
 .map{position:relative;height:52svh;min-height:330px;inset:auto}
 .say{position:relative;right:auto;bottom:auto;width:auto;padding:26px var(--gut) 110px}.say::before{display:none}
 .xp{grid-template-columns:minmax(0,1fr)}.pr a{grid-template-columns:minmax(0,1fr) auto}.pr span{grid-row:2;grid-column:1/3}}
+@media(max-width:400px){header{gap:12px}header b{font-size:16px}header nav{gap:12px;font-size:15px}.lg::before{font-size:15px}}
 /* Motion tied to the scroll: text rises in, islands drift against the sea, rulers draw */
 .js .isle>.txt>*{transition:opacity .7s var(--e),translate .7s var(--e)}
 .js .isle>.txt:not(.in)>*{opacity:0;translate:0 16px}
@@ -369,6 +381,12 @@ section>h2::before,footer>h2::before{transform-origin:0;animation:rule linear bo
 <g class="pn"><ellipse class="ps" cx="0" cy="1" rx="6" ry="2.2"/><g class="pb"><g transform="scale(.78)"><path d="M0 0C-9-13-13-19-13-26a13 13 0 1 1 26 0C13-19 9-13 0 0Z"/><circle cx="0" cy="-26" r="4.5"/></g></g></g></svg></div>
  <figure class="sheet" style="--x:70;--y:446;--pw:500"><video data-poster="img/v-search.webp" width="900" height="586" muted loop playsinline preload="none" aria-label="Searching for Calle Betis 21 in Seville and moving the pin to the right house"></video><figcaption>Calle Betis 21, Seville: the pin moved to the right house</figcaption></figure>
 </section>
+<section class="isle m">
+ <i class="wp" style="--x:700;--y:0;--my:0%"></i><i class="wp" style="--x:622;--y:120;--my:14%"></i><i class="wp" style="--x:603;--y:360;--my:42%"></i><i class="wp" style="--x:612;--y:640;--my:72%"></i><i class="wp" style="--x:660;--y:810;--my:92%"></i><i class="wp" style="--x:700;--y:880;--my:100%"></i>
+ <div class="txt" style="--x:670;--y:96;--pw:640"><h2>Web AppBuilder to Experience Builder</h2><p style="max-width:27em">Esri is retiring Web AppBuilder. This converter writes a first version of each app for Experience Builder, with its map, layout, widgets and settings, and a report of what is left to do.</p><p class="with">TypeScript, runs in the browser. In beta.</p><div class="go"><a href="https://ignaciofagian.github.io/wab-to-experience-builder/">Convert an app</a><a href="https://github.com/ignaciofagian/wab-to-experience-builder">Source</a></div></div>
+ <figure class="sheet" style="--x:70;--y:104;--pw:500"><video data-poster="img/v-wab.webp" width="960" height="1292" muted loop playsinline preload="none" aria-label="Three public apps in Web AppBuilder and, below, the same apps converted to Experience Builder"></video><figcaption>Public apps of Esri, Esri UK and the US EPA, before and after converting them</figcaption></figure>
+ <div class="land"><img class="old" loading="lazy" src="img/isle5.webp" width="720" height="378" alt=""><img class="neu" loading="lazy" src="img/isle5.webp" width="720" height="378" alt=""><svg viewBox="0 0 700 400" aria-hidden="true"><path class="mo" d="M120 244Q130 120 256 104"/></svg></div>
+</section>
 <section class="isle d">
 <svg class="buoy" viewBox="0 0 120 130" aria-hidden="true"><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse class="rg" cx="60" cy="98" rx="50" ry="16"/><ellipse class="rg r2" cx="60" cy="98" rx="50" ry="16"/></g><ellipse cx="66" cy="102" rx="33" ry="9" fill="#031c30" opacity=".32"/><clipPath id="bcd"><path d="M0-40h120V97q-30 13-60 13T0 97z"/></clipPath><g clip-path="url(#bcd)"><g class="hv"><g class="rl" stroke="#06263b" stroke-width="1.6" stroke-linejoin="round"><path fill="var(--b2)" d="M34 92h52l-5 26H39z"/><path fill="var(--b1)" d="M32 84q28-9 56 0v11q-28 10-56 0z"/><path fill="none" stroke="#06263b" stroke-width="5" d="M43 82l11-46M77 82L66 36M48 64h24M60 80V36"/><path fill="none" stroke="var(--b1)" stroke-width="2.4" d="M43 82l11-46M77 82L66 36M48 64h24M60 80V36"/><path fill="var(--b1)" d="M50 30h20v7H50z"/><path fill="#fff" d="M55 21h10v9H55z"/><circle class="lt" cx="60" cy="20" r="5" fill="#fff3b0"/><path fill="#fff" stroke="none" opacity=".45" d="M37 85q8-3 15-3v14q-8 0-15-3z"/></g></g></g><path fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".7" d="M31 101q29 13 58 0"/></svg>
  <i class="wp" style="--x:700;--y:0;--my:0%"></i><i class="wp" style="--x:380;--y:-6;--my:3%"></i><i class="wp" style="--x:122;--y:6;--my:6%"></i><i class="wp" style="--x:31;--y:140;--my:16%"></i><i class="wp" style="--x:30;--y:650;--my:60%"></i><i class="wp" style="--x:118;--y:846;--my:90%"></i><i class="wp" style="--x:500;--y:900;--my:100%"></i><i class="wp" style="--x:700;--y:970;--my:110%"></i>
@@ -424,7 +442,7 @@ section>h2::before,footer>h2::before{transform-origin:0;animation:rule linear bo
 <footer id="contact"><h2>Full-stack development and GIS consulting</h2><p class="lead">For a role on your team, a new project, or a review of an existing system. I work in English and Spanish.</p><a class="mail" href="https://www.linkedin.com/in/ignacio-fagian-72b26357/">Write to me on LinkedIn</a><p class="alt">Prefer email? <button type="button" id="addr">Show the address</button></p>
  <div class="ends">
   <div><h3>Find me</h3><ul><li><a href="https://github.com/ignaciofagian">GitHub</a><span>ignaciofagian</span></li><li><a href="https://www.linkedin.com/in/ignacio-fagian-72b26357/">LinkedIn</a><span>Ignacio Fagian</span></li><li><a href="https://www.npmjs.com/~ifagian">npm</a><span>ifagian</span></li></ul></div>
-  <div><h3>Try the projects</h3><ul><li><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/demos/restless-earth/">GisBuilder</a><span>live demo</span></li><li><a href="https://github.com/ignaciofagian/analisis-de-campo">Field analysis</a><span>case study</span></li><li><a href="https://ignaciofagian.github.io/any-map-search/">Any Map Search</a><span>demo</span></li><li><a href="https://ignaciofagian.github.io/maplibre-gl-esri/">maplibre-gl-esri</a><span>demo</span></li><li><a href="https://ignaciofagian.github.io/L.LayerTreeControl/example/">Layer Tree Control</a><span>demo</span></li></ul></div>
+  <div><h3>Try the projects</h3><ul><li><a href="https://gisbuilder-landing.gisbuilder-landing.workers.dev/demos/restless-earth/">GisBuilder</a><span>live demo</span></li><li><a href="https://github.com/ignaciofagian/analisis-de-campo">Field analysis</a><span>case study</span></li><li><a href="https://ignaciofagian.github.io/wab-to-experience-builder/">Web AppBuilder to Experience Builder</a><span>converter</span></li><li><a href="https://ignaciofagian.github.io/any-map-search/">Any Map Search</a><span>demo</span></li><li><a href="https://ignaciofagian.github.io/maplibre-gl-esri/">maplibre-gl-esri</a><span>demo</span></li><li><a href="https://ignaciofagian.github.io/L.LayerTreeControl/example/">Layer Tree Control</a><span>demo</span></li></ul></div>
   <div><h3>Where I am</h3><p>Montevideo, Uruguay<br>34.9° S, 56.2° W<br>UTC−3, all year</p><svg class="loc" viewBox="846 146 322 322" aria-hidden="true"><use href="#uyp"/><circle cx="983" cy="403" r="11"/></svg></div>
  </div></footer>
 <script>{
@@ -546,18 +564,17 @@ if(!still)addEventListener('scroll',steer,{passive:true});
 
 // The river of the merged list: a tributary per row, widening towards the sea above.
 const open=document.getElementById('open'),riv=open.querySelector('.river');
-const flow=()=>{const b=open.getBoundingClientRect(),rows=[...open.querySelectorAll('.pr li')].map(e=>e.getBoundingClientRect());
- const lane=rows[0].left-b.left,x0=Math.max(26,lane*.42),sw=Math.min(1,lane/150);riv.setAttribute('width',b.width);riv.setAttribute('height',b.height+170);riv.textContent='';const g=el('g',{transform:'translate(0 170)'});riv.append(g);
- const n=rows.length,J=rows.map((r,i)=>[x0+(i%2?-.1:.1)*lane,r.top-b.top+r.height/2-12]);
- const stem=[[x0-.14*lane,J[n-1][1]+r0(rows[n-1])+8],...J.slice().reverse(),[x0+.05*lane,J[0][1]-(J[0][1]+60)*.45],[x0+.16*lane,-40],[x0+.5*lane,-150]];
- const w=[3,5,7.5,10,13,18,40];
- for(let i=stem.length-1;i>0;i--){g.append(el('path',{'stroke-width':(w[i-1]*sw+1.5).toFixed(1),d:piece(stem,i)}))}
- rows.forEach((r,i)=>{const j=J[i],sx=lane-10,sy=r.top-b.top+r.height/2+3,k=n-1-i;
+const flow=()=>{const spot=e=>{let y=0;for(let o=e;o&&o!=open;o=o.offsetParent)y+=o.offsetTop;return[y,e.offsetHeight]},rows=[...open.querySelectorAll('.pr li')].map(spot);
+ const b=open.getBoundingClientRect(),edge=open.querySelector('.pr').getBoundingClientRect().left-b.left,lane=Math.min(edge,190),off=edge-lane,sw=Math.min(1,lane/150),x0=off+Math.max(26,lane*.4),bend=lane*.085;
+ riv.setAttribute('width',b.width);riv.setAttribute('height',b.height+170);riv.textContent='';const g=el('g',{transform:'translate(0 170)'});riv.append(g);
+ const n=rows.length,J=rows.map(([y,h],i)=>[x0+(i%2?-bend:bend),y+h/2-12]),last=rows[n-1],top=J[0][1];
+ const stem=[[x0-bend*(n%2?-1:1),last[0]+last[1]+8],...J.slice().reverse(),[x0-bend*.9,top*.52],[x0+bend*1.1,top*.12],[x0+lane*.32,-70],[x0+lane*.75,-160]];
+ // One shape whose width grows with every tributary and opens towards the sea
+ const q=along(stem,5),y0=stem[0][1],y1=top,wide=y=>y>y1?3+13*(y0-y)/(y0-y1):16+34*Math.pow(Math.min(1,(y1-y)/(y1+110)),1.5),L=[],R=[];
+ q.forEach(([x,y],i)=>{const a=q[Math.max(0,i-2)],c=q[Math.min(q.length-1,i+2)],d=Math.hypot(c[0]-a[0],c[1]-a[1])||1,w=(wide(y)*sw+1.5)/2,nx=-(c[1]-a[1])/d*w,ny=(c[0]-a[0])/d*w;L.push((x+nx).toFixed(1)+' '+(y+ny).toFixed(1));R.push((x-nx).toFixed(1)+' '+(y-ny).toFixed(1))});
+ rows.forEach(([y,h],i)=>{const j=J[i],sx=edge-10,sy=y+h/2+3;
   g.append(el('path',{'stroke-width':(3*sw+1.5).toFixed(1),d:`M${sx} ${sy}C${sx-lane*.2} ${sy+7} ${j[0]+lane*.24} ${j[1]+22} ${j[0]} ${j[1]}`}),el('circle',{class:'sp',cx:sx,cy:sy,r:4.5}))});
- g.append(el('path',{class:'fl',d:spline(stem.slice(1))}))};
-const r0=r=>r.height/2;
-// One stretch of the stem, cut from the whole spline so the joins stay smooth.
-const piece=(p,i)=>{const a=p[i-1],b=p[i],z=p[i-2]||a,c=p[i+1]||b;return`M${a[0].toFixed(1)} ${a[1].toFixed(1)}C${(a[0]+(b[0]-z[0])/6).toFixed(1)} ${(a[1]+(b[1]-z[1])/6).toFixed(1)} ${(b[0]-(c[0]-a[0])/6).toFixed(1)} ${(b[1]-(c[1]-a[1])/6).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`};
+ g.append(el('path',{class:'bed',d:'M'+L.join('L')+'L'+R.reverse().join('L')+'Z'}),el('path',{class:'fl',d:spline(stem.slice(1))}))};
 let rz=0;const lay=()=>{chart();flow()};
 lay();addEventListener('load',lay);document.fonts&&document.fonts.ready.then(lay);
 addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(lay,150)});
