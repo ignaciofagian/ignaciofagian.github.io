@@ -466,9 +466,11 @@ const place=()=>{const m=`translate(${-pan}px,${(h-500*s)/2}px) scale(${s})`;wor
 
 const VS='attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
 const FS=`precision highp float;uniform sampler2D img,msk;uniform vec2 res,off,m;uniform float s,t;
+// Whole numbers only: a sin() hash rounds differently in neighbouring cells on some GPUs and shows their edges
+float wrap(float x){return x-289.*floor((x+.5)/289.);}
+float hash(vec2 q){float x=wrap(q.x),y=wrap(q.y);x=wrap(wrap((34.*x+1.)*x)+y);return wrap((34.*x+1.)*x)/288.;}
 float n2(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);
-#define H(q) fract(sin(dot(q,vec2(127.1,311.7)))*43758.5453)
-return mix(mix(H(i),H(i+vec2(1,0)),f.x),mix(H(i+vec2(0,1)),H(i+vec2(1,1)),f.x),f.y);}
+return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y);}
 void main(){vec2 c=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 p=(c+off)/s;vec2 uv=p/vec2(2000.,500.);
 vec4 k=texture2D(msk,uv);
 vec2 lift=m*(k.g*13.+k.b*5.);uv=(p+lift)/vec2(2000.,500.);k=texture2D(msk,uv);
